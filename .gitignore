@@ -1,0 +1,8 @@
+__pycache__/
+/.venv/
+/data/jobs.db
+/data/jobs.db-journal
+/data/jobs.db-shm
+/data/jobs.db-wal
+/data/processed/*.tmp
+/tests/.member2-*/
