@@ -62,6 +62,7 @@ def save_summary(
 ):
     with_salary = sum(1 for v in vacancies if v["salary_raw"])
     with_exp = sum(1 for v in vacancies if v["experience"])
+    pct = (with_salary / len(vacancies) * 100) if vacancies else 0.0
 
     content = f"""# Scraping Summary
 
@@ -70,7 +71,7 @@ def save_summary(
 - **Pages scraped:** {pages_scraped}
 - **Total cards found:** {total_found}
 - **Unique vacancies saved:** {len(vacancies)}
-- **With salary:** {with_salary} ({with_salary / len(vacancies) * 100:.1f}% if vacancies else 0)
+- **With salary:** {with_salary} ({pct:.1f}%)
 - **With experience:** {with_exp}
 
 ## JSON Schema (`data/raw_vacancies.json`)
@@ -86,17 +87,11 @@ def save_summary(
 | `url` | Clean vacancy URL |
 | `scraped_at` | UTC timestamp of scraping |
 """
-    # Fix percentage formatting cleanly
-    pct = (with_salary / len(vacancies) * 100) if vacancies else 0.0
-    content = content.replace(
-        f"({with_salary / len(vacancies) * 100:.1f}% if vacancies else 0)" if vacancies else "(0.0% if vacancies else 0)",
-        f"({pct:.1f}%)",
-    )
 
     with open(summary_path, "w", encoding="utf-8") as f:
         f.write(content)
-    logger.info(f"Saved scraping summary to {summary_path}")
 
+    logger.info(f"Saved scraping summary to {summary_path}")
 
 def scrape_vacancies(
     max_pages: int = 12,

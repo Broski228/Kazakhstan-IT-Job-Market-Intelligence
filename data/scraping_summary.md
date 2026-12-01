@@ -1,11 +1,11 @@
 # Scraping Summary
 
-- **Scraped at (UTC):** 2026-12-01T16:14:30.101565+00:00
+- **Scraped at (UTC):** 2026-12-01T16:18:29.428212+00:00
 - **Source URL:** `https://hh.kz/search/vacancy?area=40&industry=7&items_on_page=20&page={page}`
 - **Pages scraped:** 12
 - **Total cards found:** 240
 - **Unique vacancies saved:** 240
-- **With salary:** 151 (62.9%)
+- **With salary:** 150 (62.5%)
 - **With experience:** 240
 
 ## JSON Schema (`data/raw_vacancies.json`)
