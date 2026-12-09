@@ -50,5 +50,3 @@ The manual run on 9 December 2026 (Kazakhstan time, UTC+5) finished in 1 minute 
 - [Successful tasks](docs/airflow-evidence/successful-run.jpg) and [run history](docs/airflow-evidence/run-history.jpg)
 - Task logs for [scrape](docs/airflow-evidence/scrape.log), [clean](docs/airflow-evidence/clean.log) and [load](docs/airflow-evidence/load.log). Local machine names and filesystem prefixes were redacted.
 - [SQLite snapshot](docs/airflow-evidence/jobs.db)
-
-This README and the Airflow DAG were prepared with AI assistance. The execution evidence comes from a live run.
